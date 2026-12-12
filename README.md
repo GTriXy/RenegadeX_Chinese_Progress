@@ -12,7 +12,7 @@ Translation packages are maintained in branches named after the compatible Reneg
 
 | Game version / 游戏版本 | Branch / 分支 | Status / 状态 |
 | --- | --- | --- |
-| Release 1.2.1109 | [`1.2.1109`](../../tree/1.2.1109) | Migration in progress / 迁移进行中 |
+| Release 1.2.1109 | [`1.2.1109`](../../tree/1.2.1109) | Maintained / 维护中 |
 | Release 1.1.1094 | [`1.1.1094`](../../tree/1.1.1094) | End of maintenance / 停止维护 |
 | Release 1.0.1022 | [`1.0.1022`](../../tree/1.0.1022) | End of maintenance / 停止维护 |
 
@@ -32,9 +32,12 @@ This project is provided as-is, without warranty. Use it at your own risk.
 
 ## Release 1.2.1109
 
-This branch is the migration workspace for Renegade X Release 1.2.1109 (GameVersionNumber 18038). It currently inherits the last stable 1.1.1094 localization baseline; the package has not yet been revalidated against the updated game files. Do not install this branch over the 1.2.1109 client until the package hashes and in-game behavior have been checked.
+本分支适配 **Release 1.2.1109 / Patch 18038**，包含主菜单和设置、购买终端、计分板、目标框、无线电地图报点及生存模式提示。
 
-本分支用于迁移到 Renegade X Release 1.2.1109（GameVersionNumber 18038）。当前内容继承自已验证的 1.1.1094 汉化基线，尚未针对新版游戏文件重新验证。完成文件哈希和实机行为检查前，请不要将本分支覆盖安装到 1.2.1109 客户端。
+- Windows 10 / 11 64 位可从 [GitHub Releases](../../releases/tag/v1.2.1109-zh.20261213) 下载 `RenegadeX-Chinese-1.2.1109-Setup-x64.exe`。退出游戏并双击安装，选择游戏目录。原启动选项需要保留或加入 `-language=chn`。
+- Linux / Proton 可使用同一发布页的 ZIP，或用 Git LFS 获取本分支的实际资源文件。安装、还原命令见 [README.txt](README.txt)。
+- 安装器校验包内容，按字段合并菜单与地图显示配置，并在游戏目录内保留可还原备份。
+- 正式客户端已在 Linux / Proton 启动并载入山坡单人局。联机兼容性尚未复测。
 
 ## Release 1.1.1094
 

@@ -1,0 +1,1186 @@
+{
+  "menu": {
+    "GameModes": {
+      "identity": "Prefix",
+      "field": "GameModeName",
+      "entries": {
+        "CNC": "命令与征服",
+        "BH": "Nod 内战",
+        "DEF": "防御生存",
+        "TDM": "团队死斗",
+        "COOP": "合作",
+        "TS": "命令与征服：征服模式",
+        "CQ": "上行链路",
+        "FA": "突袭"
+      }
+    },
+    "Difficulties": {
+      "identity": "Level",
+      "field": "Level",
+      "entries": {
+        "Novice": "新手",
+        "Average": "入门",
+        "Experienced": "简单",
+        "Skilled": "普通",
+        "Adept": "困难",
+        "Masterful": "极难",
+        "Inhuman": "疯狂",
+        "Godlike": "神级",
+        "Tiberium-Blessed": "泰伯利亚赐福"
+      }
+    },
+    "TacticStyles": {
+      "identity": "Description",
+      "field": "Description",
+      "entries": {
+        "Offensive": "进攻",
+        "Turtler": "固守",
+        "Hit-and-Run": "打带跑"
+      }
+    },
+    "BindingList": {
+      "identity": "Command",
+      "field": "Alias",
+      "entries": {
+        "GBA_MoveForward": "前进",
+        "GBA_Backward": "后退",
+        "GBA_StrafeLeft": "向左平移",
+        "GBA_StrafeRight": "向右平移",
+        "GBA_Jump": "跳跃",
+        "GBA_Duck": "蹲下",
+        "GBA_Walk": "步行",
+        "GBA_Sprint": "冲刺",
+        "GBA_Fire": "主开火",
+        "GBA_AltFire": "副开火",
+        "GBA_Reload": "装弹",
+        "GBA_ToggleAbility": "手榴弹/技能",
+        "GBA_ToggleAltAbility": "备用手榴弹/技能",
+        "GBA_PrevWeapon": "上一把武器",
+        "GBA_NextWeapon": "下一把武器",
+        "GBA_SwitchWeapon1": "副武器",
+        "GBA_SwitchWeapon2": "主武器",
+        "GBA_NightVision": "夜视",
+        "GBA_Melee": "近战",
+        "GBA_ChangeWeaponMode": "武器模式",
+        "GBA_Use": "使用",
+        "GBA_ToggleCam": "第一/第三人称",
+        "GBA_Spotting": "标记敌人",
+        "GBA_ShowTeamStatus": "显示队伍状态",
+        "GBA_startchat": "聊天",
+        "GBA_startteamchat": "队伍聊天",
+        "GBA_startsquadchat": "小队聊天",
+        "GBA_startprivatechat": "私聊",
+        "GBA_ShowScores": "计分板",
+        "ToggleScoreboard": "切换小型计分板",
+        "GBA_ShowInfoBox": "队伍信息",
+        "GBA_ToggleOverviewMap": "切换战术地图",
+        "GBA_SoundTaunt": "嘲讽列表",
+        "voteyes": "同意",
+        "voteno": "反对",
+        "GBA_Radio0": "无线电键 1",
+        "GBA_Radio1": "无线电键 2",
+        "GBA_Horn": "载具鸣笛",
+        "GBA_Handbrake": "载具手刹",
+        "GBA_SellBuilding": "撤除防御"
+      }
+    }
+  },
+  "maps": {
+    "CNC-Arctic_Stronghold.ini": {
+      "section": "CNC-Arctic_Stronghold Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Arctic Stronghold",
+          "localized": "北极要塞"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Canyon.ini": {
+      "section": "CNC-Canyon Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Canyon",
+          "localized": "峡谷"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "CNC-City.ini": {
+      "section": "CNC-City Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "City",
+          "localized": "城市"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Enabled",
+          "localized": "启用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-CliffSide.ini": {
+      "section": "CNC-CliffSide Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Cliff Side",
+          "localized": "悬崖"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Complex.ini": {
+      "section": "CNC-Complex Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Complex",
+          "localized": "综合设施"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "CNC-Crash_Site.ini": {
+      "section": "CNC-Crash_Site Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Crash Site",
+          "localized": "坠机地点"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-DarkSide.ini": {
+      "section": "CNC-DarkSide Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Dark Side",
+          "localized": "暗面"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Daybreak.ini": {
+      "section": "CNC-Daybreak Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Daybreak",
+          "localized": "破晓"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Desolation.ini": {
+      "section": "CNC-Desolation Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Desolation",
+          "localized": "荒原"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Eyes.ini": {
+      "section": "CNC-Eyes Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Eyes",
+          "localized": "眼睛"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Enabled",
+          "localized": "启用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Field.ini": {
+      "section": "CNC-Field Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Field",
+          "localized": "战地"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Field_Winter.ini": {
+      "section": "CNC-Field_Winter Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Field - Winter",
+          "localized": "战地（冬季）"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Field_X.ini": {
+      "section": "CNC-Field_X Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Field X",
+          "localized": "战地 X"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Forest.ini": {
+      "section": "CNC-Forest Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Forest",
+          "localized": "森林"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Forest_Winter.ini": {
+      "section": "CNC-Forest_Winter Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Forest - Winter",
+          "localized": "森林（冬季）"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Goldrush.ini": {
+      "section": "CNC-Goldrush Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Goldrush",
+          "localized": "淘金热"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-HeXmountain.ini": {
+      "section": "CNC-HeXmountain Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "HeXmountain",
+          "localized": "六角山"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Hourglass.ini": {
+      "section": "CNC-Hourglass Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Hourglass",
+          "localized": "沙漏"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Islands.ini": {
+      "section": "CNC-Islands Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Islands",
+          "localized": "群岛"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "CNC-LakeSide_Winter.ini": {
+      "section": "CNC-LakeSide_Winter Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Lakeside - Winter",
+          "localized": "湖畔（冬季）"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Enabled",
+          "localized": "启用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Lakeside.ini": {
+      "section": "CNC-LakeSide Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Lakeside",
+          "localized": "湖畔"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Enabled",
+          "localized": "启用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Mesa.ini": {
+      "section": "CNC-Mesa Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Mesa",
+          "localized": "桌山"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Mines.ini": {
+      "section": "CNC-Mines Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Mines",
+          "localized": "矿山"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Advanced",
+          "localized": "高级"
+        }
+      }
+    },
+    "CNC-Oasis.ini": {
+      "section": "CNC-Oasis Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Oasis",
+          "localized": "绿洲"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Outposts.ini": {
+      "section": "CNC-Outposts Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Outposts",
+          "localized": "前哨站"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Asymmetrical",
+          "localized": "非对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Reservoir.ini": {
+      "section": "CNC-Reservoir Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Reservoir",
+          "localized": "水库"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Reservoir_Winter.ini": {
+      "section": "CNC-Reservoir_Winter Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Reservoir - Winter",
+          "localized": "水库（冬季）"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Snow.ini": {
+      "section": "CNC-Snow Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Snow",
+          "localized": "雪地"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "CNC-Steppe.ini": {
+      "section": "CNC-Steppe Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Steppe",
+          "localized": "草原"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Tomb.ini": {
+      "section": "CNC-Tomb Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Tomb",
+          "localized": "古墓"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Toxicity.ini": {
+      "section": "CNC-Toxicity Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Toxicity",
+          "localized": "毒域"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "RedZone",
+          "localized": "红区"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        }
+      }
+    },
+    "CNC-Tunnels.ini": {
+      "section": "CNC-Tunnels Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Tunnels",
+          "localized": "隧道"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "CNC-Under.ini": {
+      "section": "CNC-Under Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Under",
+          "localized": "地下"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Full",
+          "localized": "完整"
+        }
+      }
+    },
+    "CNC-Uphill.ini": {
+      "section": "CNC-Uphill Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Uphill",
+          "localized": "上坡"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Volcano.ini": {
+      "section": "CNC-Volcano Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Volcano",
+          "localized": "火山"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "CNC-Walls.ini": {
+      "section": "CNC-Walls Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Walls",
+          "localized": "高墙"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Enabled",
+          "localized": "启用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Walls_Winter.ini": {
+      "section": "CNC-Walls_Winter Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Walls - Winter",
+          "localized": "高墙（冬季）"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Enabled",
+          "localized": "启用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Whiteout.ini": {
+      "section": "CNC-Whiteout Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Whiteout",
+          "localized": "白茫"
+        },
+        "Size": {
+          "original": "Medium",
+          "localized": "中型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Enabled",
+          "localized": "启用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "CNC-Xmountain.ini": {
+      "section": "CNC-Xmountain Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Xmountain",
+          "localized": "X 山"
+        },
+        "Size": {
+          "original": "Large",
+          "localized": "大型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "DEF-DarkNight.ini": {
+      "section": "DEF-DarkNight Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Dark Night",
+          "localized": "暗夜"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Asymmetrical",
+          "localized": "非对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "DEF-HillSide.ini": {
+      "section": "DEF-HillSide Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Hillside",
+          "localized": "山坡"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Asymmetrical",
+          "localized": "非对称"
+        },
+        "AirVehicles": {
+          "original": "Enabled",
+          "localized": "启用"
+        },
+        "BaseDefences": {
+          "original": "Basic",
+          "localized": "基础"
+        }
+      }
+    },
+    "TDM-Caves.ini": {
+      "section": "TDM-Caves Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Caves",
+          "localized": "洞穴"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Symmetrical",
+          "localized": "对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "TDM-Deck.ini": {
+      "section": "TDM-Deck Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "Deck",
+          "localized": "甲板"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Asymmetrical",
+          "localized": "非对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    },
+    "TDM-UndergroundNetwork.ini": {
+      "section": "TDM-UndergroundNetwork Rx_UIDataProvider_MapInfo",
+      "entries": {
+        "FriendlyName": {
+          "original": "U-Net",
+          "localized": "地下网络"
+        },
+        "Size": {
+          "original": "Small",
+          "localized": "小型"
+        },
+        "Style": {
+          "original": "Asymmetrical",
+          "localized": "非对称"
+        },
+        "AirVehicles": {
+          "original": "Disabled",
+          "localized": "禁用"
+        },
+        "BaseDefences": {
+          "original": "None",
+          "localized": "无"
+        }
+      }
+    }
+  }
+}
