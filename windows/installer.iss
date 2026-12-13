@@ -1,5 +1,5 @@
 ﻿#define Name "Renegade X 1.2.1109 简体中文汉化"
-#define Version "1.2.1109.20261213.1"
+#define Version "1.2.1109.20261213.2"
 [Setup]
 AppId=GTriXy.RenegadeX.SimplifiedChinese
 AppName={#Name}
@@ -44,7 +44,7 @@ procedure InitializeWizard;
 begin
   ModePage := CreateInputOptionPage(wpWelcome, '选择操作', '安装简体中文汉化，或恢复原版',
     '请先退出游戏，并在下一步选择 Renegade X 游戏目录。', True, False);
-  ModePage.Add('安装汉化');
+  ModePage.Add('安装或升级汉化');
   ModePage.Add('恢复安装前的文件');
   ModePage.SelectedValueIndex := 0;
   if ExpandConstant('{param:RESTORE|0}') = '1' then

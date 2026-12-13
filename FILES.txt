@@ -2,6 +2,7 @@ UDKGame/CookedPC/EngineFonts.upk
 UDKGame/CookedPC/EngineFonts_CHN.upk
 UDKGame/CookedPC/EngineFonts_RUS.upk
 UDKGame/CookedPC/GFx/RenXResources.upk
+UDKGame/CookedPC/RenX/GFx/RenXFrontEnd.upk
 UDKGame/CookedPC/RenX/GFx/RenXHud.upk
 UDKGame/CookedPC/RenX/GFx/RenXHud_Survival.upk
 UDKGame/CookedPC/RenX/GFx/RenXPauseMenu.upk

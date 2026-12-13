@@ -13,6 +13,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 BACKUP = '.rx-zh-backup'
+LOCK = '.rx-zh-install-lock'
 MENU_SECTIONS = {
     'renx_game.rx_gfxfrontend_skirmish',
     'renx_game.rx_gfxfrontend_settings',
@@ -174,16 +175,29 @@ def restore_files(game, backup, records):
             raise ValueError(f'还原后校验失败：{relative}')
 
 
+def backup_records(backup):
+    if not (backup/'manifest.json').is_file():
+        raise ValueError('找不到有效的汉化备份清单。')
+    records = json.loads((backup/'manifest.json').read_text(encoding='utf-8'))
+    seen = set()
+    for row in records:
+        relative = row['path']
+        key = relative.casefold()
+        if key in seen:
+            raise ValueError(f'备份清单包含重复路径：{relative}')
+        seen.add(key)
+        original = local_path(backup, relative)
+        if row['before'] is not None and digest_or_none(original) != row['before']:
+            raise ValueError(f'备份校验失败：{relative}')
+    return records
+
+
 def restore(game):
     backup = local_path(game, BACKUP)
-    if not (backup/'manifest.json').is_file():
-        raise ValueError('找不到此安装程序创建的备份。')
-    records = json.loads((backup/'manifest.json').read_text(encoding='utf-8'))
+    records = backup_records(backup)
     for row in records:
         relative = row['path']
         target = local_path(game, relative)
-        if row['before'] and digest_or_none(local_path(backup, relative)) != row['before']:
-            raise ValueError(f'备份校验失败：{relative}')
         if target.suffix.lower() != '.ini' and digest_or_none(target) not in (row['before'], row['after']):
             raise ValueError(f'安装后文件被修改：{relative}')
     restore_files(game, backup, records)
@@ -195,15 +209,28 @@ def install(game, root):
     backup = local_path(game, BACKUP)
     inputs = list(package_files(root))
     configs = list(config_files(game, root))
+    previous = backup_records(backup) if backup.exists() else []
+    originals = {row['path'].casefold(): row.copy() for row in previous}
     print('正在校验并备份文件，请稍候。', flush=True)
-    with tempfile.TemporaryDirectory(prefix='.rx-zh-stage-', dir=game) as staging:
-        stage = Path(staging)
+    stage = Path(tempfile.mkdtemp(prefix='.rx-zh-stage-', dir=game))
+    rollback = stage/'rollback'
+    added = []
+    touched = []
+    keep_stage = False
+    try:
         records = []
 
         def prepare(relative, source, before, after):
+            key = relative.casefold()
+            prior = originals.get(key)
+            if prior:
+                # Keep the first installation's original; restore must recognize
+                # even a file that already matches the new package.
+                relative = prior['path']
+                prior['after'] = after
             if before == after:
                 return
-            output = stage/relative
+            output = stage/'install'/relative
             output.parent.mkdir(parents=True, exist_ok=True)
             if isinstance(source, bytes):
                 output.write_bytes(source)
@@ -212,53 +239,75 @@ def install(game, root):
                 shutil.copy2(source, output)
             if sha256(output) != after:
                 raise ValueError(f'待安装文件校验失败：{relative}')
-            records.append({'path': relative, 'before': before, 'after': after})
+            record = {'path': relative, 'before': before, 'after': after}
+            records.append(record)
+            if prior is None:
+                originals[key] = record.copy()
+                added.append(record)
 
         for relative, source, after in inputs:
             prepare(relative, source, digest_or_none(local_path(game, relative)), after)
         for relative, before, after in configs:
             prepare(relative, after, hashlib.sha256(before).hexdigest(), hashlib.sha256(after).hexdigest())
-        if not records:
+        if not records and list(originals.values()) == previous:
             print('当前汉化已安装。')
             return
-        if backup.exists():
-            raise ValueError('发现已有汉化备份。请先执行还原，再安装此版本。')
-        backup.mkdir()
-        try:
-            for row in records:
-                relative, before = row['path'], row['before']
-                target = local_path(game, relative)
-                if digest_or_none(target) != before:
-                    raise ValueError(f'安装前文件发生变化：{relative}')
-                if before is not None:
-                    original = backup/relative
-                    original.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(target, original)
-                    if sha256(original) != before:
-                        raise ValueError(f'备份校验失败：{relative}')
-            (backup/'manifest.json').write_text(json.dumps(records, indent=2), encoding='utf-8')
-        except BaseException:
-            shutil.rmtree(backup)
-            raise
+        for row in records:
+            relative, before = row['path'], row['before']
+            target = local_path(game, relative)
+            if digest_or_none(target) != before:
+                raise ValueError(f'安装前文件发生变化：{relative}')
+            if before is not None:
+                snapshot = rollback/relative
+                snapshot.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(target, snapshot)
+                if sha256(snapshot) != before:
+                    raise ValueError(f'备份校验失败：{relative}')
 
-        touched = []
+        backup.mkdir(exist_ok=True)
+        copied = []
         try:
+            for row in added:
+                if row['before'] is not None:
+                    snapshot = local_path(backup, row['path'])
+                    if snapshot.exists():
+                        raise ValueError(f'发现未登记的备份文件：{row["path"]}')
+                    snapshot.parent.mkdir(parents=True, exist_ok=True)
+                    preserve_file(rollback/row['path'], snapshot)
+                    copied.append(snapshot)
+                    if sha256(snapshot) != row['before']:
+                        raise ValueError(f'备份校验失败：{row["path"]}')
             for row in records:
                 relative = row['path']
                 target = local_path(game, relative)
                 if digest_or_none(target) != row['before']:
                     raise ValueError(f'安装前文件发生变化：{relative}')
                 target.parent.mkdir(parents=True, exist_ok=True)
-                os.replace(stage/relative, target)
+                os.replace(stage/'install'/relative, target)
                 touched.append(row)
                 if sha256(target) != row['after']:
                     raise ValueError(f'安装后文件校验失败：{relative}')
+            manifest = stage/'manifest.json'
+            manifest.write_text(json.dumps(list(originals.values()), indent=2), encoding='utf-8')
+            os.replace(manifest, backup/'manifest.json')
         except BaseException:
-            restore_files(game, backup, reversed(touched))
-            shutil.rmtree(backup)
+            try:
+                restore_files(game, rollback, reversed(touched))
+            except (OSError, ValueError) as exc:
+                keep_stage = True
+                (stage/'rollback.json').write_text(json.dumps(touched, indent=2), encoding='utf-8')
+                raise ValueError(f'自动回退未完成，升级前文件保存在 {rollback}：{exc}') from exc
+            if previous:
+                for snapshot in copied:
+                    snapshot.unlink()
+            else:
+                shutil.rmtree(backup)
             raise
+    finally:
+        if not keep_stage:
+            shutil.rmtree(stage)
     print(f'已安装 {len(records)} 个文件。备份：{backup}')
-    print('请在游戏的原有启动选项中加入 -language=chn。')
+    print('请完全退出后重新启动游戏。若快捷方式指定了语言，请使用 -language=chn。')
 
 
 def main(args=None, root=ROOT):
@@ -271,10 +320,18 @@ def main(args=None, root=ROOT):
         game = game.parent
     try:
         game_version(game)
-        if args.restore:
-            restore(game)
-        else:
-            install(game, root)
+        lock = local_path(game, LOCK)
+        try:
+            lock.mkdir()
+        except FileExistsError as exc:
+            raise ValueError(f'此目录已有安装或还原操作：{lock}') from exc
+        try:
+            if args.restore:
+                restore(game)
+            else:
+                install(game, root)
+        finally:
+            lock.rmdir()
     except (OSError, ValueError) as exc:
         print(f'操作未完成：{exc}', file=sys.stderr)
         return 1
