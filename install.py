@@ -71,6 +71,34 @@ def patch_config(raw, edits, *, menu):
     return codecs.BOM_UTF16_LE+updated.encode('utf-16-le') if updated != text else raw
 
 
+def select_chinese(raw):
+    text = decode_config(raw)
+    section = re.compile(r'(?im)^\[Engine\.Engine\][ \t]*(?:\r?\n)([^\[]*?)(?=^\[|\Z)')
+    language = re.compile(r'(?im)^([ \t]*Language[ \t]*=[ \t]*)[^\s;]+')
+    match = section.search(text)
+    if match is None:
+        raise ValueError('引擎配置中找不到 [Engine.Engine]。')
+    body = match[1]
+    localized, count = language.subn(lambda entry: entry[1]+'CHN', body)
+    if count == 0:
+        ending = '\r\n' if '\r\n' in match[0] else '\n'
+        localized = 'Language=CHN'+ending+body
+    if localized == body:
+        return raw
+    result = text[:match.start(1)] + localized + text[match.end(1):]
+    if raw.startswith(codecs.BOM_UTF16_LE):
+        return codecs.BOM_UTF16_LE+result.encode('utf-16-le')
+    if raw.startswith(codecs.BOM_UTF16_BE):
+        return codecs.BOM_UTF16_BE+result.encode('utf-16-be')
+    if raw.startswith(codecs.BOM_UTF8):
+        return result.encode('utf-8-sig')
+    try:
+        raw.decode('utf-8')
+    except UnicodeDecodeError:
+        return result.encode('cp1252')
+    return result.encode('utf-8')
+
+
 def game_version(game):
     exe = local_path(game, 'Binaries/Win64/UDK.exe')
     script = local_path(game, 'UDKGame/CookedPC/RenX_Game.u')
@@ -100,6 +128,12 @@ def config_files(game, root):
     edits = json.loads((root/'config_translations.json').read_text(encoding='utf-8'))
     config = local_path(game, 'UDKGame/Config')
     files = {p.name.casefold(): p.name for p in config.iterdir() if p.is_file()}
+    if os.name == 'nt':
+        for name in ('defaultengine.ini', 'udkengine.ini'):
+            if name in files:
+                relative = 'UDKGame/Config/'+files[name]
+                raw = local_path(game, relative).read_bytes()
+                yield relative, raw, select_chinese(raw)
     for name in ('defaultmenu.ini', 'udkmenu.ini'):
         if name in files:
             relative = 'UDKGame/Config/'+files[name]

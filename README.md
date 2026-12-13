@@ -34,7 +34,7 @@ This project is provided as-is, without warranty. Use it at your own risk.
 
 本分支适配 **Release 1.2.1109 / Patch 18038**，包含主菜单和设置、购买终端、计分板、目标框、无线电地图报点及生存模式提示。
 
-- Windows 10 / 11 64 位可从 [GitHub Releases](../../releases/tag/v1.2.1109-zh.20261213) 下载 `RenegadeX-Chinese-1.2.1109-Setup-x64.exe`。退出游戏并双击安装，选择游戏目录。原启动选项需要保留或加入 `-language=chn`。
+- Windows 10 / 11 64 位可从 [GitHub Releases](../../releases/tag/v1.2.1109-zh.20261213.1) 下载 `RenegadeX-Chinese-1.2.1109-Setup-x64.exe`。退出游戏并双击安装，选择游戏目录。安装器会将引擎语言设为中文。已设启动语言的快捷方式请用 `-language=chn`。
 - Linux / Proton 可使用同一发布页的 ZIP，或用 Git LFS 获取本分支的实际资源文件。安装、还原命令见 [README.txt](README.txt)。
 - 安装器校验包内容，按字段合并菜单与地图显示配置，并在游戏目录内保留可还原备份。
 - 正式客户端已在 Linux / Proton 启动并载入山坡单人局。联机兼容性尚未复测。
