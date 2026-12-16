@@ -1,5 +1,5 @@
 ﻿#define Name "Renegade X 1.2.1109 简体中文汉化"
-#define Version "1.2.1109.20261216.1"
+#define Version "1.2.1109.20261217.1"
 [Setup]
 AppId=GTriXy.RenegadeX.SimplifiedChinese
 AppName={#Name}
