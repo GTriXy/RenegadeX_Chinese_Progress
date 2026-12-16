@@ -1,6 +1,6 @@
 Renegade X 非官方简体中文汉化
 适用版本：Release 1.2.1109（Patch 18038）
-发布批次：2026-12-14 载具译名修正版
+发布批次：2026-12-16 菜单与局内通报修正版
 
 Windows 10 / 11 64 位
 1. 从 GitHub Releases 下载 RenegadeX-Chinese-1.2.1109-Setup-x64.exe。
